@@ -11,7 +11,6 @@ import {
 import { ChatMessage, AssistantAvatar } from "@/components/chat-message";
 import { CitationDrawer } from "@/components/citation-drawer";
 import { TopBar } from "@/components/app-shell";
-import { BrandMark } from "@/components/brand";
 import { Alert } from "@/components/ui/alert";
 import { Kbd } from "@/components/ui/surface";
 import { Skeleton } from "@/components/ui/spinner";
@@ -19,12 +18,10 @@ import { cn, formatRelativeTime, getErrorMessage } from "@/lib/utils";
 import {
   ArrowDown,
   ArrowUp,
-  ArrowUpRight,
   MessageSquare,
   PanelLeftClose,
   PanelLeftOpen,
   Search,
-  ShieldCheck,
   SquarePen,
   Trash2,
 } from "lucide-react";
@@ -293,13 +290,6 @@ export function ChatWorkspace() {
     setDrawerOpen(true);
   };
 
-  const promptSuggestions = [
-    "What core material catalyzes cold fusion in the Arc Reactor?",
-    "What fluid cools it during emergency shutdown?",
-    "What is the radioactive half-life decay rate of Kryptonite?",
-    "Summarize the autonomous drone avionics and swarm tactics.",
-  ];
-
   const activeConv = conversations.find((c) => c.id === activeConvId);
 
   return (
@@ -434,18 +424,6 @@ export function ChatWorkspace() {
               </ul>
             )}
           </nav>
-
-          <div className="w-72 border-t border-line px-4 py-3 md:w-64">
-            <div className="flex items-center gap-2 text-xs text-fg-subtle">
-              <ShieldCheck className="size-3.5 shrink-0 text-success" />
-              <span className="truncate">
-                Isolated tenant
-                {org?.slug ? (
-                  <span className="font-mono text-fg-faint"> · {org.slug}</span>
-                ) : null}
-              </span>
-            </div>
-          </div>
         </aside>
 
         {/* Conversation viewport */}
@@ -488,32 +466,11 @@ export function ChatWorkspace() {
 
               {/* Welcome / empty conversation */}
               {messages.length === 0 && !loadingConv && (
-                <div className="my-auto flex flex-col items-center py-10 text-center animate-rise-in">
-                  <BrandMark className="mb-6 size-10" />
-                  <h1 className="text-2xl font-semibold tracking-tight text-fg text-balance sm:text-[28px]">
-                    Ask anything across your organization
-                  </h1>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-fg-subtle">
-                    Every response is grounded in your indexed documents with verified page
-                    citations. When the sources don&apos;t support an answer, it says so.
+                <div className="my-auto py-10 text-center">
+                  <h1 className="text-lg font-medium text-fg">New conversation</h1>
+                  <p className="mt-1.5 text-sm text-fg-subtle">
+                    Answers come from your uploaded documents and cite the page they use.
                   </p>
-
-                  <div className="mt-10 grid w-full max-w-2xl grid-cols-1 gap-2 sm:grid-cols-2">
-                    {promptSuggestions.map((prompt, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => {
-                          setInputQuery(prompt);
-                          textareaRef.current?.focus();
-                        }}
-                        className="group flex items-start justify-between gap-3 rounded-lg border border-line bg-surface px-3.5 py-3 text-left text-[13px] leading-relaxed text-fg-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-fg cursor-pointer"
-                      >
-                        <span className="line-clamp-2">{prompt}</span>
-                        <ArrowUpRight className="mt-0.5 size-3.5 shrink-0 text-fg-faint transition-colors group-hover:text-accent" />
-                      </button>
-                    ))}
-                  </div>
                 </div>
               )}
 
@@ -534,7 +491,7 @@ export function ChatWorkspace() {
                   <div className="flex items-start gap-3 animate-rise-in" role="status">
                     <AssistantAvatar active />
                     <div className="flex items-center gap-2 pt-0.5 text-[13px] text-fg-subtle">
-                      <span>Executing hybrid retrieval &amp; synthesis</span>
+                      <span>Searching your documents</span>
                       <span className="flex gap-1" aria-hidden>
                         <span className="size-1 rounded-full bg-fg-subtle animate-pulse" />
                         <span className="size-1 rounded-full bg-fg-subtle animate-pulse [animation-delay:0.2s]" />
@@ -580,7 +537,7 @@ export function ChatWorkspace() {
                       handleSendMessage();
                     }
                   }}
-                  placeholder="Ask about corporate policies, specs, or contracts..."
+                  placeholder="Ask a question about your documents"
                   className="block max-h-44 w-full resize-none bg-transparent px-4 pt-3.5 pb-1 text-[15px] leading-6 text-fg placeholder:text-fg-faint focus:outline-none"
                 />
 
@@ -593,16 +550,7 @@ export function ChatWorkspace() {
                     <Kbd>Enter</Kbd>
                     <span>for newline</span>
                   </div>
-                  <span className="flex items-center gap-1.5 text-[11px] text-fg-subtle sm:hidden">
-                    <ShieldCheck className="size-3.5 text-success" />
-                    Isolated Tenant
-                  </span>
-
-                  <div className="flex items-center gap-3">
-                    <span className="hidden items-center gap-1.5 text-[11px] text-fg-subtle sm:flex">
-                      <ShieldCheck className="size-3.5 text-success" />
-                      Isolated Tenant
-                    </span>
+                  <div className="ml-auto flex items-center gap-3">
                     <button
                       id="btn-send-message"
                       type="submit"

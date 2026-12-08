@@ -538,7 +538,7 @@ export default function DatasetsManagementPage() {
           </Link>
         }
         title="Datasets & test cases"
-        description="Create and manage custom benchmark datasets for tenant-specific RAG evaluation."
+        description="Write your own test cases to benchmark answers against your documents."
         actions={
           <>
             {!isAdmin && (
@@ -612,7 +612,7 @@ export default function DatasetsManagementPage() {
                 <EmptyState
                   icon={<Database />}
                   title="No custom datasets yet"
-                  description="Create a dataset to evaluate your tenant-specific documents and queries."
+                  description="Create a dataset to test questions about your own documents."
                   action={
                     isAdmin && (
                       <Button variant="primary" onClick={handleOpenCreateDataset}>
@@ -1284,7 +1284,7 @@ export default function DatasetsManagementPage() {
           onClose={() => setShowImportModal(false)}
           size="lg"
           icon={<FileJson />}
-          title="Import Test Cases from JSON"
+          title="Import test cases from JSON"
           description="Paste an array of test cases. The schema matches the benchmark format."
           footer={
             <>

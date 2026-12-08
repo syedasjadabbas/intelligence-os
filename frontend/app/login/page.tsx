@@ -40,7 +40,7 @@ export default function LoginPage() {
   return (
     <AuthLayout
       title="Sign in"
-      description="Access your organization's isolated document store and chat workspace."
+      description="Sign in to your organization's workspace."
       footer={
         <>
           New to Intelligence OS?{" "}
@@ -48,7 +48,7 @@ export default function LoginPage() {
             href="/register"
             className="font-medium text-accent-strong underline-offset-4 transition-colors hover:text-fg hover:underline"
           >
-            Register an Organization
+            Create an organization
           </Link>
         </>
       }

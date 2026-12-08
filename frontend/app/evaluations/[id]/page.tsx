@@ -248,7 +248,7 @@ export default function EvaluationRunDetailPage({ params }: PageProps) {
             </>
           )
         }
-        description="Benchmark execution details, candidate rankings, grounding evidence and judge diagnostics."
+        description="Results for each test case in this run."
         actions={
           <>
             {isAdmin && run && (run.status === "PENDING" || run.status === "RUNNING") && (
@@ -350,7 +350,7 @@ export default function EvaluationRunDetailPage({ params }: PageProps) {
             <EmptyState
               icon={<CircleX className="text-danger" />}
               title="Evaluation Run Not Found"
-              description="This evaluation run does not exist, has been deleted, or belongs to another tenant organization."
+              description="This run doesn't exist or has been deleted."
               action={
                 <ButtonLink href="/evaluations" variant="primary">
                   <ArrowLeft />
@@ -389,7 +389,7 @@ export default function EvaluationRunDetailPage({ params }: PageProps) {
                 value={fmt(run.mean_faithfulness, 3)}
                 meter={run.mean_faithfulness}
                 tone="accent"
-                hint="Zero-hallucination"
+                hint="Supported by sources"
               />
               <MetricTile
                 label="Correctness"
@@ -640,7 +640,7 @@ export default function EvaluationRunDetailPage({ params }: PageProps) {
           bodyClassName="p-0"
         >
           {loadingDetail ? (
-            <LoadingState label="Loading case detail inspection…" className="py-24" />
+            <LoadingState label="Loading case details…" className="py-24" />
           ) : inspectingResult ? (
             <>
               <div className="sticky top-0 z-10 border-b border-line bg-surface/95 px-5 py-3 backdrop-blur">

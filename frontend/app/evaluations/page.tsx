@@ -289,9 +289,8 @@ export default function EvaluationsDashboardPage() {
   return (
     <AppShell>
       <PageHeader
-        eyebrow="Quality"
         title="Evaluations"
-        description="Deterministic and LLM-judged quality benchmarks for retrieval and generation, with run-over-run regression tracking."
+        description="Measure retrieval and answer quality, and compare runs over time."
         actions={
           <>
             <ButtonLink
@@ -388,7 +387,7 @@ export default function EvaluationsDashboardPage() {
               value={fmt3(latestRun?.mean_faithfulness)}
               meter={latestRun?.mean_faithfulness}
               tone="accent"
-              hint="Zero-hallucination"
+              hint="Supported by sources"
             />
             <MetricTile
               label="Correctness"
@@ -658,8 +657,8 @@ export default function EvaluationsDashboardPage() {
           onClose={() => setShowRunModal(false)}
           size="lg"
           icon={<Play />}
-          title="Start Evaluation Benchmark Run"
-          description="Execute a RAG quality evaluation against a benchmark dataset."
+          title="Start evaluation"
+          description="Run a quality benchmark against a dataset."
           footer={
             <>
               <Button
@@ -872,8 +871,8 @@ export default function EvaluationsDashboardPage() {
           onClose={() => setShowComparisonModal(false)}
           size="xl"
           icon={<GitCompareArrows />}
-          title="Side-by-Side Run Comparison"
-          description="Baseline (older) run versus target (newer) run — improvements and regressions per metric."
+          title="Compare runs"
+          description="Older run compared with the newer run, metric by metric."
           footer={
             <Button variant="secondary" onClick={() => setShowComparisonModal(false)}>
               Close Comparison

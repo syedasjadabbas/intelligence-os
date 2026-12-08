@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Intelligence OS | Enterprise Contextual RAG",
+  title: "Intelligence OS",
   description:
     "Private enterprise intelligence platform with multi-tenant hybrid search, grounded answers, and strict citation tracing.",
 };

@@ -57,7 +57,7 @@ export default function RegisterPage() {
   return (
     <AuthLayout
       title="Register organization"
-      description="Create an isolated tenant workspace with its own document store, indexes and admin account."
+      description="Set up a workspace for your team. You'll be its first admin."
       footer={
         <>
           Already registered?{" "}
@@ -93,7 +93,7 @@ export default function RegisterPage() {
         <Field
           label="Organization slug"
           htmlFor="reg-org-slug"
-          hint="Tenant identifier. Generated from the name — edit if needed."
+          hint="Filled in from the name. You can change it."
         >
           <IconInput
             id="reg-org-slug"

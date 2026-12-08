@@ -159,16 +159,6 @@ select option {
   animation: var(--animate-shimmer);
 }
 
-/* Subtle dotted backdrop used behind auth and empty states */
-.bg-grid {
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    color-mix(in oklab, var(--color-fg) 7%, transparent) 1px,
-    transparent 0
-  );
-  background-size: 24px 24px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

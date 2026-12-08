@@ -15,7 +15,7 @@ import { EmptyState, Panel, PanelHeader } from "@/components/ui/surface";
 import { TableMessage, TableWrap, TBody, Td, Th, THead, Tr } from "@/components/ui/table";
 
 export default function DocumentsPage() {
-  const { user, org } = useAuth();
+  const { user } = useAuth();
   const [documents, setDocuments] = useState<DocumentItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
@@ -133,9 +133,8 @@ export default function DocumentsPage() {
   return (
     <AppShell width="default">
       <PageHeader
-        eyebrow="Knowledge base"
         title="Documents"
-        description="Manage your organization's knowledge store. Uploaded PDFs are parsed, chunked by section, embedded and indexed for hybrid search."
+        description="Upload the PDFs your team can ask questions about."
         actions={
           <Button
             variant="secondary"
@@ -168,8 +167,7 @@ export default function DocumentsPage() {
       {/* Upload */}
       <Panel className="mb-6">
         <PanelHeader
-          title="Ingest document"
-          description="PDF files are parsed for text and section headings, embedded as 1536-dim vectors and added to the full-text index."
+          title="Upload"
         />
         <div className="space-y-4 p-4 sm:p-5">
           {uploadError && (
@@ -236,8 +234,7 @@ export default function DocumentsPage() {
                 )}
             </p>
             <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-fg-subtle">
-              PDF only · 20 MB maximum · chunks stay isolated to{" "}
-              <span className="font-medium text-fg-muted">{org?.name || "your organization"}</span>
+              PDF only, up to 20 MB
             </p>
           </div>
         </div>
@@ -281,8 +278,8 @@ export default function DocumentsPage() {
                 ) : (
                   <EmptyState
                     icon={<FileText />}
-                    title="No documents indexed yet"
-                    description="Upload your first PDF above to enable grounded hybrid retrieval across your organization."
+                    title="No documents yet"
+                    description="Upload a PDF to start asking questions about it."
                   />
                 )}
               </TableMessage>

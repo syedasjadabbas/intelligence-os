@@ -44,7 +44,7 @@ export function PipelineTrace({ trace, className }: PipelineTraceProps) {
       {trace.is_refusal && (
         <div className="mb-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[11px] font-mono">
           <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-          <span>Refusal Guardrail Active • Zero Hallucination</span>
+          <span>Not enough support in your documents</span>
         </div>
       )}
 
@@ -54,7 +54,7 @@ export function PipelineTrace({ trace, className }: PipelineTraceProps) {
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-850 text-zinc-500 hover:text-zinc-300 border border-zinc-800/80 hover:border-zinc-700 text-[11px] font-mono transition-all duration-150 cursor-pointer shadow-xs group"
-          title="Toggle Pipeline Trace Telemetry"
+          title="Show pipeline trace"
         >
           <span className="text-amber-400/90">⚡</span>
           <span>
